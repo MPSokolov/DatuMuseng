@@ -1,0 +1,5 @@
+__pycache__/
+*.py[cod]
+.pi/
+wifi.json
+datumuseng.env
