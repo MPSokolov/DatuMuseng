@@ -3,6 +3,9 @@ import os
 import subprocess
 import threading
 import paho.mqtt.client as mqtt
+import shutil
+
+MPV_BIN = shutil.which("mpv") or r"C:\Program Files\MPV Player\mpv.exe"
 
 
 class Device(StrEnum):
@@ -34,8 +37,10 @@ class Device(StrEnum):
   PEDESTAL_5R_DST = auto()
 
   # scene 6 & 7
-  SCENE_6 = auto()
-  SCENE_7 = auto()
+  SCENE_6_SRC = auto()
+  SCENE_6_DST = auto()
+  SCENE_7_SRC = auto()
+  SCENE_7_DST = auto()
 
 
 class Command(StrEnum):
@@ -56,7 +61,7 @@ class Monitor(StrEnum):
 
 class Speaker(StrEnum):
   L = "alsa/hdmi:CARD=vc4hdmi0,DEV=0"
-  M = "alsa/hdmi:CARD=vc4hdmi0,DEV=1"
+  M = "auto"
   R = "alsa/hdmi:CARD=vc4hdmi0,DEV=2"
 
 
@@ -74,7 +79,7 @@ class PiRouter:
       cls, monitor: Monitor, video_path: str, wait: bool = False
   ) -> subprocess.Popen:
     command = [
-        "mpv",
+        MPV_BIN,
         "--fs",
         f"--screen={monitor.value}",
         "--no-terminal",
@@ -95,7 +100,7 @@ class PiRouter:
       wait: bool = False,
   ) -> subprocess.Popen:
     command = [
-        "mpv",
+        MPV_BIN,
         "--no-video",
         "--no-terminal",
         f"--audio-device={speaker.value}",
