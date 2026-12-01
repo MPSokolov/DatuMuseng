@@ -81,6 +81,8 @@ class PiRouter:
     command = [
         MPV_BIN,
         "--fs",
+        "--no-config",
+        "--idle=no",
         f"--screen={monitor.value}",
         "--no-terminal",
         "--no-audio",
@@ -101,7 +103,10 @@ class PiRouter:
   ) -> subprocess.Popen:
     command = [
         MPV_BIN,
+        "--no-config",
+        "--idle=no",
         "--no-video",
+        "--force-window=no"
         "--no-terminal",
         f"--audio-device={speaker.value}",
         f"--volume={volume}",
@@ -180,7 +185,7 @@ class DeviceRouter:
   def wait_for_event(
       cls, device: Device, expected_payload: Command, timeout: float | None = None
   ) -> bool:
-    """Pauses the Scene thread until `device` publishes `expected_payload`."""
+    # Pauses the Scene thread until `device` publishes `expected_payload`.
     event = threading.Event()
     key = (device, expected_payload.value)
 
