@@ -106,7 +106,7 @@ class PiRouter:
         "--no-config",
         "--idle=no",
         "--no-video",
-        "--force-window=no"
+        "--force-window=no",
         "--no-terminal",
         f"--audio-device={speaker.value}",
         f"--volume={volume}",
